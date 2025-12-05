@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>WebXR AR - Varios modelos Mixamo</title>
+    <meta name="description" content="Modelos Mixamo en AR con botones para cambiar animaciones">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main id="ar-root">
+      <!-- VISOR PRINCIPAL ÚNICO -->
+      <model-viewer
+
+    id="personaje-ar"
+    class="visor"
+    src="modelo/arweb_draco.glb"
+    ar
+    ar-modes="webxr"
+    xr-environment
+    xr-overlay
+    ar-scale="fixed"          
+  ar-placement="floor"
+    camera-controls
+    autoplay
+    shadow-intensity="1"
+    tone-mapping="neutral"
+    poster="img/poster.webp"
+    exposure="1"
+>
+
+  
+        <!-- Barra de carga -->
+        <div class="loader" slot="progress-bar">
+          <div class="loader-track">
+            <div class="loader-fill"></div>
+          </div>
+          <span class="loader-text">Cargando modelo...</span>
+        </div>
+
+        <!-- Botón AR propio de model-viewer -->
+        <button slot="ar-button" id="btn-ar">
+          Ver en tu espacio
+        </button>
+
+        <!-- Indicador de movimiento AR -->
+        <div id="ar-indicador">
+          <img src="img/ar_hand_prompt.png" alt="Mueve el teléfono para escanear el área">
+        </div>
+
+        <!-- PANEL DE CONTROLES INMERSIVO -->
+        <section id="panel-controles">
+          <header class="panel-header">
+            <h1>Rutinas del personaje</h1>
+            <p>Selecciona un movimiento y míralo en AR.</p>
+          </header>
+
+          <div class="panel-botones">
+            <button class="accion-boton activo"
+                    data-src="modelo/arweb_draco.glb">
+              Inicial
+            </button>
+
+            <button class="accion-boton"
+                    data-src="modelo/Baile_draco.glb">
+              Baile
+            </button>
+
+            <button class="accion-boton"
+                    data-src="modelo/Patada_draco.glb">
+              Patada
+            </button>
+
+            <button class="accion-boton"
+                    data-src="modelo/lagartija_draco.glb">
+              Ejercicio
+            </button>
+          </div>
+        </section>
+
+      </model-viewer>
+    </main>
+
+    <!-- JS de tu app -->
+    <script src="js/app.js"></script>
+
+    <!-- Librería model-viewer -->
+    <script type="module"
+     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+    </script>
+  </body>
+</html>
